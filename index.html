@@ -157,7 +157,8 @@ p { margin: 0; }
 .grade dl { margin: 0; font-size: 14px; line-height: 1.7; flex: 1; }
 .grade dt { font-size: 12px; color: var(--sub); margin-top: 8px; }
 .grade dd { margin: 0; }
-.grade-count { margin-top: 14px; font-size: 13px; font-weight: 700; padding-top: 10px; border-top: 1px dashed var(--line); }
+.grade-count { margin-top: 14px; font-size: 13px; font-weight: 700; padding-top: 10px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; }
+.grade-count span, .grade-count b { white-space: nowrap; }
 .gS .grade-letter { color: var(--g-s); } .gH .grade-letter { color: var(--g-h); } .gM .grade-letter { color: var(--g-m); } .gR .grade-letter { color: var(--g-r); } .gJ .grade-letter { color: var(--g-j); }
 
 /* 組合員 */
@@ -444,7 +445,7 @@ p { margin: 0; }
       <h3 class="panel-title">①鉄骨造建築の品質確保</h3>
       <p class="lead">鉄骨造建築の品質を確保するために、鉄骨製作工場の大臣認定を行っています。鉄骨は性能評価の時代です。「高度な技術」「確かな品質」で「人命」と「財産」をお守りします。</p>
       <figure class="qfig is-mid">
-        <a href="img/quality/q1c.webp" target="_blank" rel="noopener"><img src="img/quality/q1c.webp" width="1800" height="1047" loading="lazy" alt="鉄骨造建築の品質確保。鉄骨工事の流れは、設計・計画（設計事務所）から設計図書を経て鉄骨製作（鉄骨製作工場）、検査を経て現場建方（総合建設業者）。建築基準法では、確認申請（法第6条）、鉄骨製作工場の大臣認定（溶接構造の性能評価、法第68条の26）、中間検査（法第7条の3）、完了検査（法第7条）が対応する。"></a>
+        <a href="img/quality/q1d.webp" target="_blank" rel="noopener"><img src="img/quality/q1d.webp" width="1800" height="1047" loading="lazy" alt="鉄骨造建築の品質確保。鉄骨工事の流れは、設計・計画（設計事務所）から設計図書を経て鉄骨製作（鉄骨製作工場）、検査を経て現場建方（総合建設業者）。建築基準法では、確認申請（法第6条）、鉄骨製作工場の大臣認定（溶接構造の性能評価、法第68条の25）、中間検査（法第7条の3）、完了検査（法第7条）が対応する。"></a>
         <figcaption class="sp">図を押すと拡大して見られます</figcaption>
       </figure>
     </div>
@@ -455,7 +456,7 @@ p { margin: 0; }
       <h3>法的フロー</h3>
       <ol class="law">
         <li>
-          <h4>法第68条の26（構造方法等の認定）</h4>
+          <h4>法第68条の25（構造方法等の認定）</h4>
           <dl>
             <dt>第1項</dt><dd>構造方法等の認定の申請をしようとする者は、申請書を国土交通大臣に提出しなければならない。</dd>
             <dt>第3項</dt><dd>国土交通大臣は、指定する者に、構造方法等の認定のための審査に必要な評価の全部または一部を行わせることができる。</dd>
@@ -464,8 +465,8 @@ p { margin: 0; }
         <li>
           <h4>法第77条の56（指定性能評価機関）</h4>
           <dl>
-            <dt>第1項</dt><dd>指定は、法第68条の26第3項の評価を行おうとする者の申請により行う。</dd>
-            <dt>第2項（抜粋）</dt><dd>申請は、省令に定める区分に従い、評価の業務を行う区域を定めてしなければならない。（指定の基準／評価員の要件／性能評価業務規定／国土交通大臣への報告等）</dd>
+            <dt>第1項</dt><dd>指定は、法第68条の25第3項の評価を行おうとする者の申請により行う。</dd>
+            <dt>第2項（抜粋）</dt><dd>申請は、省令に定める区分に従い、評価の業務を行う区域を定めてしなければならない。（指定の基準／評価員の要件／性能評価業務規程／国土交通大臣への報告等）</dd>
           </dl>
           <p style="margin-top:10px;color:var(--sub)">平成12年10月20日　全構協が指定を受ける</p>
         </li>
@@ -545,13 +546,13 @@ p { margin: 0; }
       </figure>
       <h3>各グレードの適用範囲</h3>
       <div class="grades">
-        <div class="grade gS"><div class="grade-letter">S <small>グレード</small></div><dl><dt>建物規模</dt><dd>制限なし</dd><dt>鋼材</dt><dd>すべての建築鉄骨溶接構造</dd></dl><div class="grade-count" data-g="S"></div></div>
-        <div class="grade gH"><div class="grade-letter">H <small>グレード</small></div><dl><dt>建物規模</dt><dd>制限なし</dd><dt>鋼材</dt><dd>400N・490N・520N級<br>板厚60mm以下</dd></dl><div class="grade-count" data-g="H"></div></div>
-        <div class="grade gM"><div class="grade-letter">M <small>グレード</small></div><dl><dt>建物規模</dt><dd>制限なし</dd><dt>鋼材</dt><dd>400N・490N級<br>板厚40mm以下</dd></dl><div class="grade-count" data-g="M"></div></div>
-        <div class="grade gR"><div class="grade-letter">R <small>グレード</small></div><dl><dt>建物規模</dt><dd>5階以下・延べ床3,000㎡以内<br>高さ20m以下</dd><dt>鋼材</dt><dd>400N・490N級<br>板厚25mm以下</dd></dl><div class="grade-count" data-g="R"></div></div>
-        <div class="grade gJ"><div class="grade-letter">J <small>グレード</small></div><dl><dt>建物規模</dt><dd>3階以下・延べ床500㎡以内<br>高さ13m以下・軒高10m以下</dd><dt>鋼材</dt><dd>400N級<br>板厚16mm以下</dd></dl><div class="grade-count" data-g="J"></div></div>
+        <div class="grade gJ"><div class="grade-letter">J <small>グレード</small></div><dl><dt>建物規模</dt><dd>3階以下<br>高さ13m以下<br>軒高10m以下<br>延べ床500㎡以内</dd><dt>鋼材</dt><dd>400N級<br>（SS400含む）<br>板厚16mm以下</dd></dl><div class="grade-count" data-g="J"></div></div>
+        <div class="grade gR"><div class="grade-letter">R <small>グレード</small></div><dl><dt>建物規模</dt><dd>5階以下<br>高さ20m以下<br>延べ床3,000㎡以内</dd><dt>鋼材</dt><dd>490N級まで<br>板厚25mm以下</dd></dl><div class="grade-count" data-g="R"></div></div>
+        <div class="grade gM"><div class="grade-letter">M <small>グレード</small></div><dl><dt>建物規模</dt><dd>制限なし</dd><dt>鋼材</dt><dd>490N級まで<br>板厚40mm以下※</dd></dl><div class="grade-count" data-g="M"></div></div>
+        <div class="grade gH"><div class="grade-letter">H <small>グレード</small></div><dl><dt>建物規模</dt><dd>制限なし</dd><dt>鋼材</dt><dd>520N級まで<br>板厚60mm以下※</dd></dl><div class="grade-count" data-g="H"></div></div>
+        <div class="grade gS"><div class="grade-letter">S <small>グレード</small></div><dl><dt>建物規模</dt><dd>制限なし</dd><dt>鋼材</dt><dd>制限なし</dd></dl><div class="grade-count" data-g="S"></div></div>
       </div>
-      <p class="note">※ 適用範囲は概要です。詳細な条件は株式会社全国鉄骨評価機構の基準をご確認ください。</p>
+      <p class="note">※ M・Hグレードの板厚は、適切な予熱管理等を検討した場合、それぞれ40mm・60mm超も可。<br>※ 適用範囲は概要です。詳細な条件は株式会社全国鉄骨評価機構の基準をご確認ください。</p>
     </div>
 
     <div class="panel" role="tabpanel" id="p7" aria-labelledby="t7" hidden>
@@ -4263,7 +4264,7 @@ document.querySelectorAll(".asof").forEach(el => { el.textContent = DATA.asOf ? 
 })();
 
 document.getElementById("nCert").textContent = ["S","H","M","R","J"].reduce((n, g) => n + cnt(g), 0);
-document.querySelectorAll(".grade-count").forEach(el => { const n = cnt(el.dataset.g); el.textContent = n ? `当組合の認定工場　${n}社` : "当組合の認定工場　―"; });
+document.querySelectorAll(".grade-count").forEach(el => { const n = cnt(el.dataset.g); el.innerHTML = `<span>当組合の認定工場</span><b>${n ? n + "社" : "―"}</b>`; });
 
 // 青年部会
 document.getElementById("nSeinen").textContent = SEINEN.length;
