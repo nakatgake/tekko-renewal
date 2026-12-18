@@ -120,18 +120,22 @@ p { margin: 0; }
 .deftable th { width: 8.5em; font-weight: 700; color: var(--steel); white-space: nowrap; }
 
 /* 品質確保タブ */
-.tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 2px solid var(--steel); }
-.tab { font: 700 15px var(--f-display); padding: 12px 18px; border: 1px solid var(--line); border-bottom: 0; background: var(--mist); color: var(--sub); cursor: pointer; border-radius: 4px 4px 0 0; }
+/* タブが7つあるので、折り返しても形がそろうよう格子状に並べる */
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding-bottom: 14px; border-bottom: 2px solid var(--steel); }
+.tab { font: 700 15px var(--f-display); line-height: 1.4; padding: 12px 10px; min-height: 52px; min-width: 0; border: 1px solid var(--line); background: var(--mist); color: var(--sub); cursor: pointer; border-radius: 4px; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
 .tab[aria-selected="true"] { background: var(--steel); color: #fff; border-color: var(--steel); }
 .panel { padding-top: 32px; }
 .panel > p.lead { max-width: 44em; font-size: 17px; }
+.panel > p.lead + p.lead { margin-top: 12px; }
 .panel h3 { font-size: 19px; margin: 34px 0 16px; padding-left: 12px; border-left: 5px solid var(--steel); }
-.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; list-style: none; margin: 0; padding: 0; }
-.flow li { background: var(--mist); padding: 18px 18px 20px; position: relative; min-width: 0; border-top: 3px solid var(--steel); }
-.flow li:not(:last-child)::after { content: ""; position: absolute; right: -20px; top: 50%; border: 8px solid transparent; border-left: 10px solid var(--steel); transform: translateY(-50%); }
-.flow li.is-key { background: var(--steel); color: #fff; border-top-color: var(--primer); }
-.flow strong { display: block; font-family: var(--f-display); font-size: 17px; line-height: 1.5; }
-.flow small { display: block; font-size: 13px; opacity: .85; margin-top: 6px; }
+/* 品質確保の図（押すと原寸で開く） */
+.qfig { margin: 28px 0 0; }
+.qfig a { display: block; max-width: 100%; border: 1px solid var(--line); background: #fff; border-radius: 4px; overflow: hidden; }
+.qfig img { display: block; width: 100%; height: auto; }
+.qfig.is-mid a { max-width: 860px; }
+.qfig.is-sq a { max-width: 620px; }
+.qfig figcaption { font-size: 13px; color: var(--sub); margin-top: 8px; }
+.qfig figcaption.sp { display: none; }
 .law { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .law > li { border: 1px solid var(--line); border-left: 5px solid var(--steel); padding: 18px 20px; background: var(--paper); }
 .law h4 { font-size: 16px; margin-bottom: 8px; }
@@ -295,8 +299,8 @@ p { margin: 0; }
   .sec { padding-block: 56px; }
   .about, .contact, .two { grid-template-columns: 1fr; gap: 28px; }
   .two { gap: 14px; }
-  .flow { grid-template-columns: 1fr; gap: 24px; }
-  .flow li:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -22px; transform: translateX(-50%); border: 8px solid transparent; border-top: 10px solid var(--steel); }
+  .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .qfig figcaption.sp { display: block; }
   .mrow { grid-template-columns: 44px 1fr; gap: 6px 14px; align-items: start; padding: 16px 4px; }
   .mrow .maddr, .mrow .mtel { grid-column: 2; }
   .mtel span { display: inline; margin-left: 10px; }
@@ -311,8 +315,8 @@ p { margin: 0; }
   .brand-sub { display: none; }
   .grades { grid-template-columns: 1fr 1fr; }
   .deftable th { width: 6.5em; white-space: normal; }
-  .tab { flex: 1 1 45%; padding: 10px 8px; font-size: 14px; border-bottom: 1px solid var(--line); border-radius: 4px; }
-  .tabs { border-bottom: 0; }
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tab { padding: 10px 6px; font-size: 14px; min-height: 48px; }
   .filter-label { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -350,9 +354,9 @@ p { margin: 0; }
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <span class="hero-tag">秋田の建築鉄骨を支える専門工事業者の組合</span>
+      <span class="hero-tag">建築鉄骨を支える専門工事業者の組合</span>
       <h1><span>高度な技術、</span><span>確かな品質。</span></h1>
-      <p class="hero-lead">鉄骨は性能評価の時代です。国土交通大臣認定工場を中心とする県内の鉄骨製作事業者が、「人命」と「財産」を守る建築鉄骨をお届けします。</p>
+      <p class="hero-lead">鉄骨は性能評価の時代です。国土交通大臣認定工場を中心とする鉄骨製作事業者が、「人命」と「財産」を守る建築鉄骨を、秋田から全国へお届けします。</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#members">組合員（工場）を探す</a>
         <a class="btn btn-ghost" href="#quality">品質確保の取り組み</a>
@@ -390,8 +394,10 @@ p { margin: 0; }
     </div>
     <div class="about">
       <div class="about-pr">
-        <h3>「品質確保と保証」を担う技術者集団</h3>
-        <p>当組合は、鉄骨工事を主とした専門工事業者として、生産管理技術者をはじめ、鉄骨精度・超音波検査技術者や建築士、WES、NDI資格など、「品質確保と保証」に欠かせない技術者を有する企業で構成されています。</p>
+        <h3>「品質確保と保証」を担う、秋田の技術者集団</h3>
+        <p>当組合は、鉄骨工事を主とした専門工事業者の団体です。</p>
+        <p>生産管理技術者をはじめ、鉄骨精度・超音波検査技術者や建築士、WES、NDI資格など、「品質確保と保証」に欠かせない技術者を有する企業で構成されています。</p>
+        <p>組合員間で新しい情報を共有し、技術の研鑽に努め、次世代へつながる安全な街づくりに貢献します。</p>
         <p>組合員の多くは鉄骨製作工場の国土交通大臣認定を受けており、全国鐵構工業協会（全構協）の会員です。</p>
         <ul class="quals" aria-label="組合員が有する主な技術者・資格">
           <li>生産管理技術者</li><li>鉄骨精度検査技術者</li><li>超音波検査技術者</li><li>建築士</li><li>WES</li><li>NDI</li>
@@ -418,24 +424,25 @@ p { margin: 0; }
   <div class="wrap">
     <div class="sec-head">
       <h2>品質確保について</h2>
-      <p>鉄骨造建築の品質を確保するために、鉄骨製作工場の大臣認定が行われています。制度のしくみと、工場のグレード区分をご紹介します。</p>
+      <p>鉄骨造建築の品質と安全性を担保するため、評価機関（全国鉄骨評価機構等）が厳正な書類・工場審査を行い、国土交通大臣が「鉄骨製作工場の大臣認定」を授与する「工場認定制度」があります。</p>
+      <p>当組合では全組合員の技術力向上・必要資格の取得サポート・工場認定取得のサポート等を行っており、多くの組合員が大臣認定を受けています。制度のしくみと、工場のグレード区分をご紹介します。</p>
     </div>
     <div class="tabs" role="tablist" aria-label="品質確保について">
-      <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true" type="button">鉄骨造建築の品質確保</button>
-      <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" type="button">大臣認定の法的位置付け</button>
-      <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" type="button">全鉄評が行う性能評価</button>
-      <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" type="button">グレード区分と適用範囲</button>
+      <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true" type="button">鉄骨造建築の<wbr>品質確保</button>
+      <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" type="button">大臣認定の<wbr>法的位置付け</button>
+      <button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false" type="button">性能評価<wbr>とは</button>
+      <button class="tab" role="tab" id="t6" aria-controls="p6" aria-selected="false" type="button">認定工場の<wbr>要件</button>
+      <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" type="button">全鉄評が行う<wbr>性能評価</button>
+      <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" type="button">グレード区分と<wbr>適用範囲</button>
+      <button class="tab" role="tab" id="t7" aria-controls="p7" aria-selected="false" type="button">認定工場の<wbr>メリット</button>
     </div>
 
     <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
       <p class="lead">鉄骨造建築の品質を確保するために、鉄骨製作工場の大臣認定を行っています。鉄骨は性能評価の時代です。「高度な技術」「確かな品質」で「人命」と「財産」をお守りします。</p>
-      <h3>鉄骨工事の流れ（建築基準法）</h3>
-      <ol class="flow">
-        <li><strong>確認申請</strong><small>法第6条</small></li>
-        <li class="is-key"><strong>鉄骨製作工場の大臣認定</strong><small>溶接構造の性能評価／法第68条の26</small></li>
-        <li><strong>中間検査</strong><small>法第7条の3</small></li>
-        <li><strong>完了検査</strong><small>法第7条</small></li>
-      </ol>
+      <figure class="qfig is-mid">
+        <a href="img/quality/q1.webp" target="_blank" rel="noopener"><img src="img/quality/q1.webp" width="1376" height="768" loading="lazy" alt="鉄骨造建築の品質確保。鉄骨工事の流れは、設計・計画（設計事務所）から設計図書を経て鉄骨製作（鉄骨製作工場）、検査を経て現場建方（総合建設業者）。建築基準法では、確認申請（法第6条）、鉄骨製作工場の大臣認定（溶接構造の性能評価、法第68条の26）、中間検査（法第7条の3）、完了検査（法第7条）が対応する。"></a>
+        <figcaption class="sp">図を押すと拡大して見られます</figcaption>
+      </figure>
     </div>
 
     <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
@@ -472,8 +479,30 @@ p { margin: 0; }
       </ol>
     </div>
 
+    <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+      <p class="lead">「性能評価」は、建築基準法第68条の25（構造方法等の認定）第3項に基づく業務であり、鉄骨製作工場において製作された鉄骨溶接部の性能について、同法施行規則第1条の3（確認申請書の様式）第1項に規定されている国土交通大臣の認定を受けるために必要な評価の審査を行うものです。</p>
+      <p class="lead">この性能評価業務は、国土交通大臣の認可を受けた「性能評価業務規程（性能評価基準を含む）」に基づき実施され、適合工場には性能評価書が交付されます。</p>
+      <figure class="qfig is-sq">
+        <a href="img/quality/q3.webp" target="_blank" rel="noopener"><img src="img/quality/q3.webp" width="1024" height="1024" loading="lazy" alt="性能評価の法的位置付けと業務フロー。法律上の根拠は建築基準法第68条の25第3項と建築基準法施行規則第1条の3第1項。評価審査の実施では、鉄骨製作工場における鉄骨溶接部の性能を対象に、国土交通大臣認可の性能評価業務規程（評価基準）に基づき厳格に審査する。交付・認定では、適合工場へ性能評価書を交付し、国土交通大臣認定の取得へ進む。"></a>
+        <figcaption class="sp">図を押すと拡大して見られます</figcaption>
+      </figure>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden>
+      <h3 style="margin-top:0">性能評価規定における製作工場の要件</h3>
+      <figure class="qfig">
+        <a href="img/quality/q4.webp" target="_blank" rel="noopener"><img src="img/quality/q4.webp" width="1376" height="768" loading="lazy" alt="性能評価規定における製作工場の主要要件。組織・人員体制：品質管理責任者の明確化、資格を有する技術者・溶接技能者の適正配置、役割・責任分担の明確化、継続的な組織体制の維持。設備・社内基準：グレード必須条件を満たす製造・検査設備、社内基準の整備、設備の定期的な校正とメンテナンス。運用・品質保証・継続性：工作・検査基準通りの作業実施、組織的・有効な品質管理の機能、高品質な鉄骨の安定的・継続的製作、適切な社内教育の実施、継続的な改善活動と記録保存。"></a>
+        <figcaption class="sp">図を押すと拡大して見られます</figcaption>
+      </figure>
+    </div>
+
     <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
       <p class="lead">大臣認定を取得するために必要な評価は、指定性能評価機関の指定を受けた全鉄評（株式会社全国鉄骨評価機構）が、大臣が認可した「性能評価業務規程」（評価基準等を定めたもの）に基づき行います。</p>
+      <p class="lead">当組合では全組合員に対し大臣認定の新規取得・更新サポートを行っています。</p>
+      <figure class="qfig is-mid">
+        <a href="img/quality/q5.webp" target="_blank" rel="noopener"><img src="img/quality/q5.webp" width="1200" height="896" loading="lazy" alt="性能評価と大臣認定の流れ。鉄骨製作工場は秋田組合事務局を通じて性能評価申請書を株式会社全国鉄骨評価機構へ提出し、工場審査と評価を経て性能評価書通知書を受け取る。続いて性能評価書を添付した大臣認定申請書を、申請者の委任により全鉄評が事務代行して国土交通大臣へ提出し、審査・認定を経て大臣認定書・指定書が交付される。全国鉄骨評価機構と国土交通大臣の間では、指定申請・認可申請と、認可書・指定書がやり取りされる。"></a>
+        <figcaption class="sp">図を押すと拡大して見られます</figcaption>
+      </figure>
       <h3>評価基準（審査）の内容</h3>
       <div class="two">
         <div>
@@ -502,6 +531,10 @@ p { margin: 0; }
 
     <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
       <p class="lead">鉄骨製作工場の評価は、溶接を伴う建築構造物を、建築規模、使用する鋼材等により5つのグレードに区分して行われます。</p>
+      <figure class="qfig">
+        <a href="img/quality/q6.webp" target="_blank" rel="noopener"><img src="img/quality/q6.webp" width="1800" height="1005" loading="lazy" alt="鉄骨製作工場の認定グレード区分と適用範囲。Jグレードは低層小規模（3階以下、高さ13m以下かつ軒高10m以下、500㎡以内、400N級・板厚16mm以下）。Rグレードは中層中小規模（5階以下、高さ20m以下、3,000㎡以内、490N級まで・板厚25mm以下）。Mグレードは中高層中規模（建物規模の制限なし、490N級まで・板厚40mm以下）。Hグレードは高層大規模（制限なし、520N級まで・板厚60mm以下）。Sグレードは超高層大規模（建物規模・鋼材とも制限なし）。"></a>
+        <figcaption class="sp">図を押すと拡大して見られます</figcaption>
+      </figure>
       <h3>各グレードの適用範囲</h3>
       <div class="grades">
         <div class="grade gS"><div class="grade-letter">S <small>グレード</small></div><dl><dt>建物規模</dt><dd>制限なし</dd><dt>鋼材</dt><dd>すべての建築鉄骨溶接構造</dd></dl><div class="grade-count" data-g="S"></div></div>
@@ -511,6 +544,14 @@ p { margin: 0; }
         <div class="grade gJ"><div class="grade-letter">J <small>グレード</small></div><dl><dt>建物規模</dt><dd>3階以下・延べ床500㎡以内<br>高さ13m以下・軒高10m以下</dd><dt>鋼材</dt><dd>400N級<br>板厚16mm以下</dd></dl><div class="grade-count" data-g="J"></div></div>
       </div>
       <p class="note">※ 適用範囲は概要です。詳細な条件は株式会社全国鉄骨評価機構の基準をご確認ください。</p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p7" aria-labelledby="t7" hidden>
+      <p class="lead">鉄骨の性能評価を取得した工場は、国土交通大臣の審査を経て、認定工場になります。</p>
+      <figure class="qfig">
+        <a href="img/quality/q7.webp" target="_blank" rel="noopener"><img src="img/quality/q7.webp" width="1800" height="1005" loading="lazy" alt="大臣認定・性能評価を取得する5つの強みとメリット。溶接部性能の保証：認定プロセスで品質を確実に保証。確実な検査体制：有資格者と社内基準で検査を担保。優れた耐震性：厳しい基準を満たし高耐震鉄骨を供給。工場の信頼性向上：国土交通大臣認定で高い社会的信頼を確立。完了検査も安心：建築基準法の中間・完了検査へ安心対応。"></a>
+        <figcaption class="sp">図を押すと拡大して見られます</figcaption>
+      </figure>
     </div>
   </div>
 </section>
