@@ -128,6 +128,8 @@ p { margin: 0; }
 .panel > p.lead { max-width: 44em; font-size: 17px; }
 .panel > p.lead + p.lead { margin-top: 12px; }
 .panel h3 { font-size: 19px; margin: 34px 0 16px; padding-left: 12px; border-left: 5px solid var(--steel); }
+.panel h3.panel-title { font-size: 23px; margin: 0 0 20px; padding: 0 0 12px; border-left: 0; border-bottom: 2px solid var(--line); }
+@media (max-width: 560px) { .panel h3.panel-title { font-size: 20px; } }
 /* 品質確保の図（押すと原寸で開く） */
 .qfig { margin: 28px 0 0; }
 .qfig a { display: block; max-width: 100%; margin-inline: auto; border: 1px solid var(--line); background: #fff; border-radius: 4px; overflow: hidden; }
@@ -439,6 +441,7 @@ p { margin: 0; }
     </div>
 
     <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <h3 class="panel-title">①鉄骨造建築の品質確保</h3>
       <p class="lead">鉄骨造建築の品質を確保するために、鉄骨製作工場の大臣認定を行っています。鉄骨は性能評価の時代です。「高度な技術」「確かな品質」で「人命」と「財産」をお守りします。</p>
       <figure class="qfig is-mid">
         <a href="img/quality/q1c.webp" target="_blank" rel="noopener"><img src="img/quality/q1c.webp" width="1800" height="1047" loading="lazy" alt="鉄骨造建築の品質確保。鉄骨工事の流れは、設計・計画（設計事務所）から設計図書を経て鉄骨製作（鉄骨製作工場）、検査を経て現場建方（総合建設業者）。建築基準法では、確認申請（法第6条）、鉄骨製作工場の大臣認定（溶接構造の性能評価、法第68条の26）、中間検査（法第7条の3）、完了検査（法第7条）が対応する。"></a>
@@ -447,6 +450,7 @@ p { margin: 0; }
     </div>
 
     <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <h3 class="panel-title">②大臣認定の法的位置付け</h3>
       <p class="lead">大臣認定とは、性能規定化された改正建築基準法に基づき、鉄骨製作工場において製作された鉄骨溶接部の性能について、評価に基づき大臣が認定するものです。</p>
       <h3>法的フロー</h3>
       <ol class="law">
@@ -481,6 +485,7 @@ p { margin: 0; }
     </div>
 
     <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+      <h3 class="panel-title">③性能評価とは</h3>
       <p class="lead">「性能評価」は、建築基準法第68条の25（構造方法等の認定）第3項に基づく業務であり、鉄骨製作工場において製作された鉄骨溶接部の性能について、同法施行規則第1条の3（確認申請書の様式）第1項に規定されている国土交通大臣の認定を受けるために必要な評価の審査を行うものです。</p>
       <p class="lead">この性能評価業務は、国土交通大臣の認可を受けた「性能評価業務規程（性能評価基準を含む）」に基づき実施され、適合工場には性能評価書が交付されます。</p>
       <figure class="qfig is-sq">
@@ -490,13 +495,15 @@ p { margin: 0; }
     </div>
 
     <div class="panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden>
-      <figure class="qfig is-first">
+      <h3 class="panel-title">④認定工場の要件</h3>
+      <figure class="qfig">
         <a href="img/quality/q4d.webp" target="_blank" rel="noopener"><img src="img/quality/q4d.webp" width="1800" height="885" loading="lazy" alt="性能評価規定における製作工場の主要要件。組織・人員体制：品質管理責任者の明確化、資格を有する技術者・溶接技能者の適正配置、役割・責任分担の明確化、継続的な組織体制の維持。設備・社内基準：グレード必須条件を満たす製造・検査設備、社内基準の整備、設備の定期的な校正とメンテナンス。運用・品質保証・継続性：工作・検査基準通りの作業実施、組織的・有効な品質管理の機能、高品質な鉄骨の安定的・継続的製作、適切な社内教育の実施、継続的な改善活動と記録保存。"></a>
         <figcaption class="sp">図を押すと拡大して見られます</figcaption>
       </figure>
     </div>
 
     <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <h3 class="panel-title">⑤全鉄評が行う性能評価</h3>
       <p class="lead">大臣認定を取得するために必要な評価は、指定性能評価機関の指定を受けた全鉄評（株式会社全国鉄骨評価機構）が、大臣が認可した「性能評価業務規程」（評価基準等を定めたもの）に基づき行います。</p>
       <p class="lead">当組合では全組合員に対し大臣認定の新規取得・更新サポートを行っています。</p>
       <figure class="qfig is-mid">
@@ -530,6 +537,7 @@ p { margin: 0; }
     </div>
 
     <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <h3 class="panel-title">⑥グレード区分と適用範囲</h3>
       <p class="lead">鉄骨製作工場の評価は、溶接を伴う建築構造物を、建築規模、使用する鋼材等により5つのグレードに区分して行われます。</p>
       <figure class="qfig">
         <a href="img/quality/q6d.webp" target="_blank" rel="noopener"><img src="img/quality/q6d.webp" width="1800" height="1014" loading="lazy" alt="鉄骨製作工場の認定グレード区分と適用範囲。Jグレードは低層小規模（3階以下、高さ13m以下かつ軒高10m以下、500㎡以内、400N級・板厚16mm以下）。Rグレードは中層中小規模（5階以下、高さ20m以下、3,000㎡以内、490N級まで・板厚25mm以下）。Mグレードは中高層中規模（建物規模の制限なし、490N級まで・板厚40mm以下）。Hグレードは高層大規模（制限なし、520N級まで・板厚60mm以下）。Sグレードは超高層大規模（建物規模・鋼材とも制限なし）。"></a>
@@ -547,6 +555,7 @@ p { margin: 0; }
     </div>
 
     <div class="panel" role="tabpanel" id="p7" aria-labelledby="t7" hidden>
+      <h3 class="panel-title">⑦認定工場のメリット</h3>
       <p class="lead">鉄骨の性能評価を取得した工場は、国土交通大臣の審査を経て、認定工場になります。</p>
       <figure class="qfig">
         <a href="img/quality/q7d.webp" target="_blank" rel="noopener"><img src="img/quality/q7d.webp" width="1800" height="835" loading="lazy" alt="大臣認定・性能評価を取得する5つの強みとメリット。溶接部性能の保証：認定プロセスで品質を確実に保証。確実な検査体制：有資格者と社内基準で検査を担保。優れた耐震性：厳しい基準を満たし高耐震鉄骨を供給。工場の信頼性向上：国土交通大臣認定で高い社会的信頼を確立。完了検査も安心：建築基準法の中間・完了検査へ安心対応。"></a>
